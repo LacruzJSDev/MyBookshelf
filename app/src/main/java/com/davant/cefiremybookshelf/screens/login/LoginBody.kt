@@ -58,8 +58,7 @@ fun Password(password: String, updatePassword: (String) -> Unit) {
             else "Passowrd is hidden",
                 modifier = Modifier.clickable { passVisibility = !passVisibility})
         },
-        visualTransformation = if(passVisibility) PasswordVisualTransformation()
-        else VisualTransformation.None
+        visualTransformation = if(passVisibility) VisualTransformation.None else PasswordVisualTransformation()
     )
 }
 @Composable
