@@ -8,6 +8,7 @@ import com.davant.cefiremybookshelf.navigation.Routes.*
 import com.davant.cefiremybookshelf.screens.addedit.AddEditScreen
 import com.davant.cefiremybookshelf.screens.home.HomeScreen
 import com.davant.cefiremybookshelf.screens.login.LoginScreen
+import com.davant.cefiremybookshelf.screens.login.LoginViewModel
 
 @Composable
 fun NavigationWrapper() {
@@ -17,7 +18,7 @@ fun NavigationWrapper() {
         onBack = { backStack.removeAt(backStack.lastIndex) },
         entryProvider = entryProvider {
             entry<Login> {
-                LoginScreen() { userName ->
+                LoginScreen(loginViewModel = LoginViewModel()) { userName ->
                     backStack.add(Home(userName))
                 }
             }
